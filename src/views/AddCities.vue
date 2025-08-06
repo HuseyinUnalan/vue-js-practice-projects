@@ -101,7 +101,7 @@ export default {
       }
     },
     async saveProvince(province) {
-      const baseUrl = "http://localhost/including-city-and-district-with-json/";
+      const baseUrl = "http://localhost/vue-js-practice-projects/";
       try {
         const response = await fetch(`${baseUrl}/api/save_province.php`, {
           method: "POST",
@@ -120,7 +120,7 @@ export default {
       }
     },
     async saveDistrict(district) {
-      const baseUrl = "http://localhost/including-city-and-district-with-json/";
+      const baseUrl = "http://localhost/vue-js-practice-projects/";
       try {
         const response = await fetch(`${baseUrl}/api/save_district.php`, {
           method: "POST",

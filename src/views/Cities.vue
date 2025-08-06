@@ -69,10 +69,9 @@ export default {
   },
   methods: {
     async fetchProvinces() {
+      const baseUrl = "http://localhost/vue-js-practice-projects/";
       try {
-        const response = await fetch(
-          "http://localhost/including-city-and-district-with-json/api/get_provinces.php"
-        );
+        const response = await fetch(`${baseUrl}/api/get_provinces.php`);
         this.provinces = await response.json();
       } catch (error) {
         console.error("İller yüklenirken hata:", error);
@@ -93,9 +92,9 @@ export default {
           (p) => p.id == this.selectedProvince
         );
         this.selectedProvinceName = province ? province.province_name : "";
-
+        const baseUrl = "http://localhost/vue-js-practice-projects/";
         const response = await fetch(
-          `http://localhost/including-city-and-district-with-json/api/get_districts.php?province_id=${this.selectedProvince}`
+          `${baseUrl}/api/get_districts.php?province_id=${this.selectedProvince}`
         );
 
         if (!response.ok) {
@@ -111,7 +110,7 @@ export default {
     },
   },
   mounted() {
-    document.title = "İl İlçe Seç"; 
+    document.title = "İl İlçe Seç";
   },
 };
 </script>
